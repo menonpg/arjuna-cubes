@@ -228,7 +228,10 @@
     <a href="#about">About</a>
     <a href="#tutorials">Tutorials</a>
     <a href="#cross">3x3 Cross</a>
+    <a href="#4x4-beginner">4x4 Basics</a>
     <a href="#yau">4x4 Yau</a>
+    <a href="#5x5-beginner">5x5 Basics</a>
+    <a href="#pyraminx-beginner">Pyraminx Basics</a>
     <a href="#l4e">Pyraminx L4E</a>
     <a href="#megaminx">Megaminx</a>
     <a href="#ortega">2x2 Ortega</a>
@@ -324,7 +327,10 @@
     <div class="card"><div class="swatch" style="background:var(--blue)"></div><h3>PLL Algorithms</h3><p>Permute the Last Layer — 21 cases to finish the solve.</p></div>
     <div class="card"><div class="swatch" style="background:var(--yellow)"></div><h3>2x2 Beginner's Method</h3><p>Layer-by-layer for the smallest cube — the easiest puzzle to start on. <a href="#2x2-beginner" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>2x2 Ortega Method</h3><p>Fast, simple, great for beginners on the smallest cube. <a href="#ortega" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
+    <div class="card"><div class="swatch" style="background:var(--green)"></div><h3>4x4 Beginner's Method (Reduction)</h3><p>Build 6 centers, pair 12 edges, then solve like a 3x3. <a href="#4x4-beginner" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--red)"></div><h3>4x4 Yau Method</h3><p>The fastest known way to solve a 4x4 — solve 2 centers, partial cross, then finish centers before edge pairing. <a href="#yau" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
+    <div class="card"><div class="swatch" style="background:var(--blue)"></div><h3>5x5 Beginner's Method (Reduction)</h3><p>Same idea as 4x4, with 3x3-block centers and midge/wing edge pairing. <a href="#5x5-beginner" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
+    <div class="card"><div class="swatch" style="background:var(--yellow)"></div><h3>Pyraminx Beginner's Method</h3><p>No algorithms needed — solve tips, one face, remaining edges, then align centers. <a href="#pyraminx-beginner" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>Pyraminx L4E Method</h3><p>Solve the tips, make a "V", then finish the last 4 edges with algorithms. <a href="#l4e" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--white)"></div><h3>Megaminx Beginner's Method</h3><p>12 faces, same 3x3 logic — star, corners, middle layers, then finish the last layer. <a href="#megaminx" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
   </div>
@@ -377,6 +383,18 @@
   <p class="lead" style="margin-top:18px;">📚 Full OLL/PBL algorithm sheet: <a href="https://cubingcheatsheet.com/algs2x.html" target="_blank" style="color:var(--yellow);">cubingcheatsheet.com — Ortega Method</a>.</p>
 </section>
 
+<section id="4x4-beginner" class="reveal">
+  <h2>4x4 <span class="accent">Beginner's Method (Reduction)</span></h2>
+  <p class="lead">Reduction is the easiest way to learn 4x4 — the whole idea is to "reduce" it down into something that behaves exactly like a 3x3. Learn this first, before trying the faster Yau Method.</p>
+  <ol>
+    <li><strong>Step 1 — Solve All 6 Centers.</strong> Build each 2x2 center block one at a time, in any order (opposite colors don't need to be done together like in Yau). Just build a bar of 2 matching pieces, then join two bars into a full center.</li>
+    <li><strong>Step 2 — Pair Up All 12 Edges.</strong> Find two matching edge pieces (same 2 colors) and bring them together into a single "paired" edge piece using slice turns, without disturbing your finished centers.</li>
+    <li><strong>Step 3 — Solve It Like a 3x3.</strong> Once every center is built and every edge is paired, the whole puzzle behaves exactly like a 3x3 — cross, corners, middle layer, OLL, PLL, same as you already know.</li>
+    <li><strong>Watch for Parity!</strong> 4x4 has 2 special cases that don't exist on 3x3: <strong>OLL parity</strong> (one last-layer edge looks flipped) and <strong>PLL parity</strong> (two pieces need an impossible-looking swap). Both have fix algorithms — see the 4x4 Yau guide below for the exact moves.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">🎯 Once Reduction feels comfortable, move up to the <a href="#yau" style="color:var(--yellow);">Yau Method</a> — it uses the same core ideas but saves a lot of moves by solving part of the cross early.</p>
+</section>
+
 <section id="yau" class="reveal">
   <h2>4x4 <span class="accent">Yau Method</span></h2>
   <p class="lead">The Yau Method is the most popular way to solve the 4x4 — it's what's used to set world records. The trick is doing some of the cross <em>early</em>, while you're still solving centers, so you save moves later.</p>
@@ -389,6 +407,31 @@
     <li><strong>Watch for Parity!</strong> 4x4 has two parity cases that don't exist on 3x3: <strong>OLL parity</strong> (one edge flipped wrong during the last layer) and <strong>PLL parity</strong> (two pieces need swapping that normally can't happen alone). Both have known fix algorithms — we'll add the exact algs here soon.</li>
   </ol>
   <p class="lead" style="margin-top:18px;">📺 Great reference video: J Perm's <a href="https://jperm.net/4x4" target="_blank" style="color:var(--yellow);">How To Solve the 4x4 Rubik's Cube (Yau Method)</a> — full algorithms and example solves coming to this page soon.</p>
+</section>
+
+<section id="5x5-beginner" class="reveal">
+  <h2>5x5 <span class="accent">Beginner's Method (Reduction)</span></h2>
+  <p class="lead">5x5 uses the exact same Reduction idea as 4x4 — just with one extra wrinkle: some pieces now have a "middle" piece that doesn't need pairing.</p>
+  <ol>
+    <li><strong>Step 1 — Solve the 6 Centers (3x3 blocks).</strong> Build each face's center as a 3x3 block of one color — start with a "line" of 3 matching pieces, then stack lines together into a full block, one face at a time.</li>
+    <li><strong>Step 2 — Pair the Edges (2 Piece Types!).</strong> 5x5 edges come in two flavors: "midges" (the single center-of-edge piece — just like a 3x3 edge) and "wings" (the 2 outer pieces next to a corner). Pair each wing with its matching wing, and note that midges don't need pairing with anything — they already act like a normal 3x3 edge piece.</li>
+    <li><strong>Step 3 — Solve It Like a 3x3.</strong> With all centers built and all wing-pairs joined, the cube reduces down to a normal 3x3 — solve it the same way: cross, corners, middle layer, OLL, PLL.</li>
+    <li><strong>Watch for Parity!</strong> Just like 4x4, 5x5 can have OLL/PLL parity on the last layer — same fix algorithms apply (see the 4x4 Yau guide above).</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">💡 If you've already learned 4x4 Reduction, 5x5 is mostly "the same thing, with one more layer" — the hardest new part is just recognizing midges vs. wings.</p>
+</section>
+
+<section id="pyraminx-beginner" class="reveal">
+  <h2>Pyraminx <span class="accent">Beginner's Method (Layer-by-Layer)</span></h2>
+  <p class="lead">Before learning the faster L4E method below, start here — it's the simplest way to understand how the Pyraminx actually works.</p>
+  <ol>
+    <li><strong>Step 1 — Solve the Tips.</strong> Twist each of the 4 tip pieces to match its center color — these are free moves and don't affect the rest of the puzzle.</li>
+    <li><strong>Step 2 — Solve One Full Face (Layer 1).</strong> Pick a color and solve all 3 edges touching that face intuitively, by feel — no algorithms needed yet, just like solving a 2x2 face.</li>
+    <li><strong>Step 3 — Solve the Remaining 3 Edge Pairs.</strong> Work around the puzzle solving the rest of the middle-layer edges intuitively, one at a time, checking colors against the centers as you go.</li>
+    <li><strong>Step 4 — Align the Centers.</strong> Twist the 4 center pieces (not the tips) so each one matches the face color around it — this is also a free, intuitive move.</li>
+    <li><strong>Done!</strong> Once every edge is placed and every center aligned, the Pyraminx is solved — no algorithms required at all for the beginner method!</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">🎯 Once this feels comfortable, move on to the <a href="#l4e" style="color:var(--yellow);">L4E Method</a> below — it adds a small set of algorithms to solve the puzzle much faster.</p>
 </section>
 
 <section id="l4e" class="reveal">
@@ -430,9 +473,9 @@
   <div class="cube-types">
     <a href="#ortega" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div></div>2x2</div></a>
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div></div>3x3</div>
-    <div class="cube-type"><div class="mini"><div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div></div>4x4</div>
-    <div class="cube-type"><div class="mini"><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--green)"></div></div>5x5</div>
-    <a href="#l4e" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div></div>Pyraminx</div></a>
+    <a href="#4x4-beginner" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div></div>4x4</div></a>
+    <a href="#5x5-beginner" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--green)"></div></div>5x5</div></a>
+    <a href="#pyraminx-beginner" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div></div>Pyraminx</div></a>
     <a href="#megaminx" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--white)"></div><div style="background:var(--orange)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div></div>Megaminx</div></a>
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div><div style="background:var(--orange)"></div></div>Skewb</div>
   </div>
