@@ -228,6 +228,7 @@
     <a href="#cross">3x3 Cross</a>
     <a href="#yau">4x4 Yau</a>
     <a href="#l4e">Pyraminx L4E</a>
+    <a href="#megaminx">Megaminx</a>
     <a href="#cubes">Cube Types</a>
     <a href="#videos">Videos</a>
     <a href="#roadmap">What's Coming</a>
@@ -320,6 +321,7 @@
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>2x2 Ortega Method</h3><p>Fast, simple, great for beginners on the smallest cube.</p></div>
     <div class="card"><div class="swatch" style="background:var(--red)"></div><h3>4x4 Yau Method</h3><p>The fastest known way to solve a 4x4 — solve 2 centers, partial cross, then finish centers before edge pairing. <a href="#yau" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>Pyraminx L4E Method</h3><p>Solve the tips, make a "V", then finish the last 4 edges with algorithms. <a href="#l4e" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
+    <div class="card"><div class="swatch" style="background:var(--white)"></div><h3>Megaminx Beginner's Method</h3><p>12 faces, same 3x3 logic — star, corners, middle layers, then finish the last layer. <a href="#megaminx" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
   </div>
 </section>
 
@@ -368,6 +370,21 @@
   <p class="lead" style="margin-top:18px;">📚 Full L4E algorithm reference: <a href="https://cubing.mikeg.me.uk/cubing-algs/html/l4e.html" target="_blank" style="color:var(--yellow);">cubing.mikeg.me.uk L4E page</a>.</p>
 </section>
 
+<section id="megaminx" class="reveal">
+  <h2>Megaminx <span class="accent">Beginner's Method</span></h2>
+  <p class="lead">The Megaminx has 12 faces instead of 6, but don't let that scare you — it uses almost the exact same layer-by-layer method as a 3x3, just repeated more times.</p>
+  <ol>
+    <li><strong>Step 1 — Build a Star (First Layer Edges).</strong> Pick a color (e.g. White/Grey) and solve its 5 edge pieces into a star shape around the center, just like a 3x3 cross but with 5 points instead of 4.</li>
+    <li><strong>Step 2 — First Layer Corners.</strong> Solve the 5 corner pieces around that same face, the same way you'd solve 3x3 corners — find the piece, set it up below its slot, and insert with <code>R' D' R D</code>.</li>
+    <li><strong>Step 3 — Solve the Middle Layer (5 Rounds).</strong> The Megaminx has a much taller middle section than a 3x3 — you'll repeat the edge-insertion algorithms from the 3x3 middle layer 5 times, once per side, working your way around.</li>
+    <li><strong>Step 4 — Second-to-Last Layer Edges.</strong> Similar to Step 3, but now solving the ring of edges just below the last face — same algorithms, just another lap around the puzzle.</li>
+    <li><strong>Step 5 — Last Layer Star.</strong> Just like 3x3 OLL step 1, get a star shape (all edges oriented) on the final face using the same <code>F R U R' U' F'</code> style algorithm repeated as needed.</li>
+    <li><strong>Step 6 — Orient Last Layer Corners.</strong> Get every corner showing the correct color on top, same idea as 3x3 — repeat <code>R U R' U R U2 R'</code> while rotating only the top layer, until all corners are solved.</li>
+    <li><strong>Step 7 — Permute Last Layer.</strong> Finally, cycle the last few corners/edges into their exact correct spots to finish — same family of algorithms as 3x3 PLL, just with a 5-sided face instead of 4.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">💡 Big takeaway: if you already know the <a href="#tutorials" style="color:var(--yellow);">3x3 Beginner's Method</a>, you basically already know 80% of how to solve a Megaminx — it's just "3x3 moves, more laps."</p>
+</section>
+
 <section id="cubes" class="reveal">
   <h2>Cube <span class="accent">Types</span></h2>
   <p class="lead">Every puzzle has its own tricks. We'll cover all of these.</p>
@@ -377,7 +394,7 @@
     <div class="cube-type"><div class="mini"><div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div></div>4x4</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--green)"></div></div>5x5</div>
     <a href="#l4e" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div></div>Pyraminx</div></a>
-    <div class="cube-type"><div class="mini"><div style="background:var(--white)"></div><div style="background:var(--orange)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div></div>Megaminx</div>
+    <a href="#megaminx" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--white)"></div><div style="background:var(--orange)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div></div>Megaminx</div></a>
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div><div style="background:var(--orange)"></div></div>Skewb</div>
   </div>
 </section>
