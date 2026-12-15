@@ -30,6 +30,8 @@
   nav .links a:hover{color:var(--yellow);}
 
   .hero{text-align:center;padding:90px 20px 60px;position:relative;}
+  .hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;
+    background:radial-gradient(circle,rgba(238,58,46,.18),rgba(31,102,208,.12) 45%,transparent 70%);filter:blur(10px);z-index:-1;}
   .hero h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:0 0 16px;line-height:1.08;font-weight:900;}
   .hero .rainbow{background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue));
      -webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -42,10 +44,18 @@
   .btn-ghost{background:transparent;border:2px solid #333345;color:var(--text);}
   .btn-ghost:hover{border-color:var(--yellow);}
 
-  .hero-cube{width:180px;height:180px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);
-    grid-template-rows:repeat(3,1fr);gap:6px;animation:wiggle 4s ease-in-out infinite;}
-  .hero-cube div{border-radius:10px;box-shadow:inset 0 -4px 10px rgba(0,0,0,.25);}
-  @keyframes wiggle{0%,100%{transform:rotate(0deg);}25%{transform:rotate(3deg);}75%{transform:rotate(-3deg);}}
+  .hero-cube-wrap{perspective:900px;margin:50px auto 0;width:160px;height:160px;}
+  .hero-cube3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin3d 10s linear infinite;}
+  .face{position:absolute;width:160px;height:160px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:4px;
+        background:#111;border-radius:14px;box-shadow:0 0 40px rgba(0,0,0,.4);}
+  .face div{border-radius:5px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.3);}
+  .face.front{transform:translateZ(80px);}
+  .face.back{transform:rotateY(180deg) translateZ(80px);}
+  .face.right{transform:rotateY(90deg) translateZ(80px);}
+  .face.left{transform:rotateY(-90deg) translateZ(80px);}
+  .face.top{transform:rotateX(90deg) translateZ(80px);}
+  .face.bottom{transform:rotateX(-90deg) translateZ(80px);}
+  @keyframes spin3d{from{transform:rotateX(-20deg) rotateY(0deg);}to{transform:rotateX(-20deg) rotateY(360deg);}}
 
   section{max-width:980px;margin:0 auto;padding:60px 24px;}
   h2{font-size:1.9rem;margin-bottom:8px;}
@@ -53,8 +63,11 @@
   .lead{color:var(--muted);margin-bottom:36px;max-width:640px;}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
-  .card{background:var(--panel);border:1px solid #24242f;border-radius:16px;padding:22px;transition:transform .2s, border-color .2s;}
-  .card:hover{transform:translateY(-6px);border-color:var(--yellow);}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  .card{background:var(--panel);border:1px solid #24242f;border-radius:16px;padding:22px;transition:transform .25s, border-color .25s, box-shadow .25s;}
+  .card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--yellow);box-shadow:0 14px 30px rgba(246,210,23,.12);}
   .card .swatch{width:42px;height:42px;border-radius:10px;margin-bottom:14px;}
   .card h3{margin:0 0 8px;font-size:1.1rem;}
   .card p{color:var(--muted);font-size:.92rem;margin:0;}
@@ -82,8 +95,10 @@
   .status-active{background:rgba(47,178,76,.15);color:var(--green);border:1px solid var(--green);}
 
   .cube-types{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;}
-  .cube-type{flex:0 0 140px;background:var(--panel);border-radius:16px;padding:18px;text-align:center;border:1px solid #24242f;}
-  .cube-type .mini{width:60px;height:60px;margin:0 auto 12px;border-radius:10px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;}
+  .cube-type{flex:0 0 140px;background:var(--panel);border-radius:16px;padding:18px;text-align:center;border:1px solid #24242f;transition:transform .25s, border-color .25s;}
+  .cube-type:hover{transform:translateY(-6px) rotate(-2deg);border-color:var(--green);}
+  .cube-type .mini{width:60px;height:60px;margin:0 auto 12px;border-radius:10px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;transition:transform .4s;}
+  .cube-type:hover .mini{transform:rotate(90deg);}
   .cube-type .mini div{border-radius:3px;}
   .cube-type span{font-size:.85rem;color:var(--muted);}
 
@@ -123,17 +138,46 @@
     <a href="#tutorials" class="btn btn-primary">Start Learning →</a>
     <a href="#youtube" class="btn btn-ghost">Watch on YouTube</a>
   </div>
-  <div class="hero-cube">
-    <div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--blue)"></div>
-    <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div>
-    <div style="background:var(--blue)"></div><div style="background:var(--red)"></div><div style="background:var(--yellow)"></div>
+  <div class="hero-cube-wrap">
+    <div class="hero-cube3d">
+      <div class="face front">
+        <div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--blue)"></div>
+        <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div>
+        <div style="background:var(--blue)"></div><div style="background:var(--red)"></div><div style="background:var(--yellow)"></div>
+      </div>
+      <div class="face back">
+        <div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--white)"></div>
+        <div style="background:var(--green)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div>
+        <div style="background:var(--white)"></div><div style="background:var(--green)"></div><div style="background:var(--blue)"></div>
+      </div>
+      <div class="face right">
+        <div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--yellow)"></div>
+        <div style="background:var(--blue)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div>
+        <div style="background:var(--yellow)"></div><div style="background:var(--blue)"></div><div style="background:var(--green)"></div>
+      </div>
+      <div class="face left">
+        <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div>
+        <div style="background:var(--white)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div>
+        <div style="background:var(--orange)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div>
+      </div>
+      <div class="face top">
+        <div style="background:var(--white)"></div><div style="background:var(--orange)"></div><div style="background:var(--green)"></div>
+        <div style="background:var(--red)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div>
+        <div style="background:var(--green)"></div><div style="background:var(--white)"></div><div style="background:var(--red)"></div>
+      </div>
+      <div class="face bottom">
+        <div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div>
+        <div style="background:var(--orange)"></div><div style="background:var(--green)"></div><div style="background:var(--white)"></div>
+        <div style="background:var(--red)"></div><div style="background:var(--orange)"></div><div style="background:var(--yellow)"></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<section id="about">
+<section id="about" class="reveal">
   <h2>Meet <span class="accent">Arjuna</span></h2>
   <div class="placeholder-note">
-    🧩 More photos, competition results, and PBs coming soon!
+    🧩 More photos coming soon!
   </div>
   <div class="about">
     <div class="about-photo"><img src="images/arjuna-cubing.jpg" alt="Arjuna solving a Rubik's Cube"></div>
@@ -160,7 +204,7 @@
   </div>
 </section>
 
-<section id="tutorials">
+<section id="tutorials" class="reveal">
   <h2>Tutorials & <span class="accent">Algorithms</span></h2>
   <p class="lead">Coming soon: full step-by-step guides. Here's what's planned first.</p>
   <div class="grid">
@@ -173,7 +217,7 @@
   </div>
 </section>
 
-<section id="cubes">
+<section id="cubes" class="reveal">
   <h2>Cube <span class="accent">Types</span></h2>
   <p class="lead">Every puzzle has its own tricks. We'll cover all of these.</p>
   <div class="cube-types">
@@ -187,7 +231,7 @@
   </div>
 </section>
 
-<section id="roadmap">
+<section id="roadmap" class="reveal">
   <h2>What's <span class="accent">Coming</span></h2>
   <ul class="roadmap">
     <li><h3>Algorithm Library <span class="status status-active">In Progress</span></h3><p>Full written and animated guides for every method listed above.</p></li>
@@ -198,7 +242,7 @@
   </ul>
 </section>
 
-<section id="youtube">
+<section id="youtube" class="reveal">
   <h2>Watch on <span class="accent">YouTube</span></h2>
   <p class="lead">Channel launching soon — subscribe to get notified!</p>
   <a href="#" class="btn btn-primary">YouTube Channel (coming soon)</a>
@@ -222,6 +266,12 @@
     c.style.animationDelay = (Math.random() * 10) + 's, ' + (Math.random() * 10) + 's';
     bg.appendChild(c);
   }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
 </body>
