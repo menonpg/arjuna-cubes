@@ -231,6 +231,7 @@
     <a href="#yau">4x4 Yau</a>
     <a href="#l4e">Pyraminx L4E</a>
     <a href="#megaminx">Megaminx</a>
+    <a href="#ortega">2x2 Ortega</a>
     <a href="#cubes">Cube Types</a>
     <a href="#videos">Videos</a>
     <a href="#roadmap">What's Coming</a>
@@ -321,7 +322,8 @@
     <div class="card"><div class="swatch" style="background:var(--yellow)"></div><h3>F2L (CFOP)</h3><p>First Two Layers — the speedcubing upgrade from beginner's method.</p></div>
     <div class="card"><div class="swatch" style="background:var(--green)"></div><h3>OLL Algorithms</h3><p>Orient the Last Layer — 57 cases, learn them a few at a time.</p></div>
     <div class="card"><div class="swatch" style="background:var(--blue)"></div><h3>PLL Algorithms</h3><p>Permute the Last Layer — 21 cases to finish the solve.</p></div>
-    <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>2x2 Ortega Method</h3><p>Fast, simple, great for beginners on the smallest cube.</p></div>
+    <div class="card"><div class="swatch" style="background:var(--yellow)"></div><h3>2x2 Beginner's Method</h3><p>Layer-by-layer for the smallest cube — the easiest puzzle to start on. <a href="#2x2-beginner" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
+    <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>2x2 Ortega Method</h3><p>Fast, simple, great for beginners on the smallest cube. <a href="#ortega" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--red)"></div><h3>4x4 Yau Method</h3><p>The fastest known way to solve a 4x4 — solve 2 centers, partial cross, then finish centers before edge pairing. <a href="#yau" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>Pyraminx L4E Method</h3><p>Solve the tips, make a "V", then finish the last 4 edges with algorithms. <a href="#l4e" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
     <div class="card"><div class="swatch" style="background:var(--white)"></div><h3>Megaminx Beginner's Method</h3><p>12 faces, same 3x3 logic — star, corners, middle layers, then finish the last layer. <a href="#megaminx" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
@@ -339,6 +341,40 @@
     <li><strong>Practice "Cross Only."</strong> Scramble the cube, solve ONLY the cross, then re-scramble and repeat. This trains planning speed without worrying about the rest of the solve yet.</li>
   </ol>
   <p class="lead" style="margin-top:18px;">💡 Once cross feels fast and automatic, you're ready to learn <a href="#tutorials" style="color:var(--yellow);">F2L (CFOP)</a> — the next step up.</p>
+</section>
+
+<section id="2x2-beginner" class="reveal">
+  <h2>2x2 <span class="accent">Beginner's Method</span></h2>
+  <p class="lead">The 2x2 is the easiest cube to start on — no edges, no centers, just 8 corner pieces. This layer-by-layer method is the simplest way to learn it before moving to the faster Ortega method.</p>
+  <ol>
+    <li><strong>Step 1 — Solve One Face Intuitively.</strong> Pick any color (e.g. White) and solve all 4 corners on one face by feel — there's no algorithm needed yet, just place matching corners together.</li>
+    <li><strong>Step 2 — Orient the Last Layer (OLL).</strong> Flip the solved face to the bottom. Look at the top 4 corners — if they're not all showing the same color on top, use: <code>R U R' U R U2 R'</code>, repeating as needed until the top is a solid color.</li>
+    <li><strong>Step 3 — Permute the Last Layer (PLL).</strong> Now the top is one color, but the corners might be in the wrong spots. Use: <code>R U R' U R U2 R' U</code> (or swap with <code>R2 U R2 U2 R2 U R2</code> if two corners are swapped) until everything lines up.</li>
+    <li><strong>Done!</strong> Once both layers match, the 2x2 is solved.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">🎯 Once this feels easy, move on to the <a href="#ortega" style="color:var(--yellow);">Ortega Method</a> — it builds on the exact same OLL/PLL idea but cuts move count way down.</p>
+</section>
+
+<section id="ortega" class="reveal">
+  <h2>2x2 <span class="accent">Ortega Method</span></h2>
+  <p class="lead">Ortega is the most popular intermediate method for 2x2 — only 2 OLL cases and 5 PLL (called PBL) cases, so you can go fast with very little memorization.</p>
+  <ol>
+    <li><strong>Step 1 — Solve One Face (Orientation Only).</strong> Just like the beginner method, solve one full face — but this time, you only care about matching colors on that face, not whether corners are in the "correct" position relative to the rest of the cube.</li>
+    <li><strong>Step 2 — Orient the Last Layer (OLL — 2 cases).</strong> Flip your solved face to the bottom. There are only 2 possible patterns on top:
+      <ul>
+        <li>All 4 corners already match: skip this step!</li>
+        <li>Otherwise use: <code>R U2 R' U2 R U2 R2</code> or <code>R U R' U R U2 R'</code> depending on the case.</li>
+      </ul>
+    </li>
+    <li><strong>Step 3 — Permute Both Layers (PBL — 5 cases).</strong> This is the Ortega trick: instead of fixing top and bottom separately, one algorithm set fixes BOTH layers' positions at once. The most common cases:
+      <ul>
+        <li><code>Diagonal swap: R2 U2 R2 U2</code></li>
+        <li><code>Adjacent swap: R U R' F2 R U' R' (or similar, depending on orientation)</code></li>
+      </ul>
+    </li>
+    <li><strong>Done!</strong> With practice, a 2x2 solves in just a handful of moves total using Ortega.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">📚 Full OLL/PBL algorithm sheet: <a href="https://cubingcheatsheet.com/algs2x.html" target="_blank" style="color:var(--yellow);">cubingcheatsheet.com — Ortega Method</a>.</p>
 </section>
 
 <section id="yau" class="reveal">
@@ -392,7 +428,7 @@
   <h2>Cube <span class="accent">Types</span></h2>
   <p class="lead">Every puzzle has its own tricks. We'll cover all of these.</p>
   <div class="cube-types">
-    <div class="cube-type"><div class="mini"><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div></div>2x2</div>
+    <a href="#ortega" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div></div>2x2</div></a>
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div></div>3x3</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div></div>4x4</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--green)"></div></div>5x5</div>
