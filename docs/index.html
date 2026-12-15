@@ -93,6 +93,8 @@
   nav .links{display:flex;gap:18px;font-size:.92rem;flex-wrap:wrap;}
   nav .links a{color:var(--muted);text-decoration:none;transition:color .2s;}
   nav .links a:hover{color:var(--yellow);}
+  nav .links a.login-link{border:1px solid #333345;border-radius:999px;padding:4px 14px;color:var(--text);}
+  nav .links a.login-link:hover{border-color:var(--yellow);color:var(--yellow);}
   .nav-toggle{display:none;background:none;border:1px solid #333345;border-radius:8px;color:var(--text);font-size:1.3rem;padding:4px 12px;cursor:pointer;}
 
   @media (max-width: 700px){
@@ -233,6 +235,7 @@
     <a href="#videos">Videos</a>
     <a href="#roadmap">What's Coming</a>
     <a href="#youtube">YouTube</a>
+    <a href="admin.html" class="login-link">🔒 Login</a>
   </div>
 </nav>
 
