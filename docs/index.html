@@ -75,8 +75,9 @@
     --bg:#0b0b12; --panel:#15151f; --text:#eef0f5; --muted:#9aa0b4;
   }
   *{box-sizing:border-box;}
+  html,body{max-width:100%;overflow-x:hidden;}
   html{scroll-behavior:smooth;}
-  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;width:100%;position:relative;}
 
   /* Spinning cube background accent */
   .cube-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;}
