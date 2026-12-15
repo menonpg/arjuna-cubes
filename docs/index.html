@@ -2,9 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arjuna Cubes — Learn to Solve the Rubik's Cube</title>
-<meta name="description" content="Learn to solve the 2x2, 3x3, 4x4, Pyraminx and more with Arjuna — algorithms, solves, and cubing tips.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arjuna Cubes — Learn to Solve the Rubik's Cube (2x2, 3x3, 4x4, Pyraminx &amp; More)</title>
+<meta name="description" content="Free step-by-step Rubik's Cube tutorials from an 11-year-old speedcuber: beginner's method, CFOP, Yau Method for 4x4, Pyraminx L4E, and more. Algorithms, solves, and cubing tips.">
+<meta name="keywords" content="rubik's cube, how to solve a rubik's cube, 3x3 algorithms, 4x4 yau method, pyraminx l4e, speedcubing, cfop, oll pll, cubing tutorial for beginners">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arjunacubes.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='45' height='45' x='2' y='2' rx='6' fill='%23ee3a2e'/%3E%3Crect width='45' height='45' x='53' y='2' rx='6' fill='%23f6d217'/%3E%3Crect width='45' height='45' x='2' y='53' rx='6' fill='%231f66d0'/%3E%3Crect width='45' height='45' x='53' y='53' rx='6' fill='%232fb24c'/%3E%3C/svg%3E">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arjuna Cubes — Learn to Solve the Rubik's Cube">
+<meta property="og:description" content="Step-by-step algorithms, real solves, and cubing tips from an 11-year-old speedcuber — 2x2 to 4x4, Pyraminx and beyond.">
+<meta property="og:url" content="https://arjunacubes.com/">
+<meta property="og:image" content="https://arjunacubes.com/images/arjuna-cubing.jpg">
+<meta property="og:site_name" content="Arjuna Cubes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arjuna Cubes — Learn to Solve the Rubik's Cube">
+<meta name="twitter:description" content="Free step-by-step tutorials: beginner's method, Yau Method (4x4), Pyraminx L4E, and more.">
+<meta name="twitter:image" content="https://arjunacubes.com/images/arjuna-cubing.jpg">
+
+<!-- Structured data for AEO/SEO: Person + WebSite + FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Arjuna Cubes",
+  "url": "https://arjunacubes.com/",
+  "description": "Free Rubik's Cube tutorials covering 2x2, 3x3, 4x4, Pyraminx and more, taught by young speedcuber Arjuna Menon.",
+  "author": {
+    "@type": "Person",
+    "name": "Arjuna Menon",
+    "description": "11-year-old speedcuber and student at Eden Hall Upper Elementary School, Pine-Richland School District."
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the fastest method to solve a 4x4 Rubik's Cube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Yau Method is the most popular and fastest common method for the 4x4 cube. It solves 2 opposite centers first, then a partial 3-edge cross, then the remaining centers, before finishing the edge pairing and solving it like a 3x3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the L4E method for Pyraminx?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L4E (Last 4 Edges) is an advanced Pyraminx method. After solving the tips and building a 'V' shape with 2 edges on one face, a small set of algorithms solves the remaining 4 edges at once, making it faster than the beginner layer-by-layer method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good beginner method for solving a 3x3 Rubik's Cube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Beginner's Layer-by-Layer Method is the standard starting point: solve the first layer cross and corners, then the second layer edges, then orient and permute the last layer (OLL and PLL)."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --red:#ee3a2e; --orange:#f3972b; --yellow:#f6d217; --green:#2fb24c; --blue:#1f66d0; --white:#f5f5f5;
@@ -28,6 +92,15 @@
   nav .links{display:flex;gap:18px;font-size:.92rem;flex-wrap:wrap;}
   nav .links a{color:var(--muted);text-decoration:none;transition:color .2s;}
   nav .links a:hover{color:var(--yellow);}
+  .nav-toggle{display:none;background:none;border:1px solid #333345;border-radius:8px;color:var(--text);font-size:1.3rem;padding:4px 12px;cursor:pointer;}
+
+  @media (max-width: 700px){
+    nav .links{position:fixed;top:60px;left:0;right:0;background:#0f0f18;flex-direction:column;gap:0;
+      border-bottom:1px solid #2a2a38;max-height:0;overflow:hidden;transition:max-height .3s ease;}
+    nav .links.open{max-height:400px;}
+    nav .links a{padding:14px 26px;border-top:1px solid #1e1e28;width:100%;}
+    .nav-toggle{display:block;}
+  }
 
   .hero{text-align:center;padding:90px 20px 60px;position:relative;}
   .hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;
@@ -107,6 +180,31 @@
 
   .placeholder-note{background:rgba(246,210,23,.08);border:1px dashed var(--yellow);border-radius:12px;padding:14px 18px;
      font-size:.88rem;color:#f0e0a0;margin-bottom:30px;}
+
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .video-embed{position:relative;width:100%;padding-bottom:56.25%;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid #24242f;}
+  .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);font-size:.9rem;}
+  .video-placeholder .play{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;}
+
+  @media (max-width: 700px){
+    .hero{padding:70px 16px 40px;}
+    .hero-cube-wrap{width:120px;height:120px;}
+    .hero-cube3d .face{width:120px;height:120px;}
+    .face.front, .face.back, .face.right, .face.left, .face.top, .face.bottom{transform:none;}
+    .face.front{transform:translateZ(60px);}
+    .face.back{transform:rotateY(180deg) translateZ(60px);}
+    .face.right{transform:rotateY(90deg) translateZ(60px);}
+    .face.left{transform:rotateY(-90deg) translateZ(60px);}
+    .face.top{transform:rotateX(90deg) translateZ(60px);}
+    .face.bottom{transform:rotateX(-90deg) translateZ(60px);}
+    section{padding:40px 18px;}
+    .about{flex-direction:column;text-align:center;}
+    .about-photo{width:100%;max-width:280px;}
+    .cta{flex-direction:column;align-items:stretch;}
+    .btn{text-align:center;}
+  }
 </style>
 </head>
 <body>
@@ -122,12 +220,14 @@
     </div>
     Arjuna Cubes
   </a>
-  <div class="links">
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <div class="links" id="navLinks">
     <a href="#about">About</a>
     <a href="#tutorials">Tutorials</a>
     <a href="#yau">4x4 Yau</a>
     <a href="#l4e">Pyraminx L4E</a>
     <a href="#cubes">Cube Types</a>
+    <a href="#videos">Videos</a>
     <a href="#roadmap">What's Coming</a>
     <a href="#youtube">YouTube</a>
   </div>
@@ -276,6 +376,25 @@
   </ul>
 </section>
 
+<section id="videos" class="reveal">
+  <h2>Solve <span class="accent">Videos</span></h2>
+  <p class="lead">Recorded solves and tutorials — embedded right here as they go live on YouTube.</p>
+  <div class="video-grid">
+    <div class="video-embed">
+      <div class="video-placeholder"><div class="play">▶</div>3x3 Beginner Tutorial (coming soon)</div>
+    </div>
+    <div class="video-embed">
+      <div class="video-placeholder"><div class="play">▶</div>4x4 Yau Method Walkthrough (coming soon)</div>
+    </div>
+    <div class="video-embed">
+      <div class="video-placeholder"><div class="play">▶</div>Pyraminx L4E Tutorial (coming soon)</div>
+    </div>
+  </div>
+  <!-- To embed a real YouTube video once published, replace a .video-embed div's contents with:
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" allowfullscreen loading="lazy"></iframe>
+  -->
+</section>
+
 <section id="youtube" class="reveal">
   <h2>Watch on <span class="accent">YouTube</span></h2>
   <p class="lead">Channel launching soon — subscribe to get notified!</p>
@@ -306,6 +425,12 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 </script>
 
 </body>

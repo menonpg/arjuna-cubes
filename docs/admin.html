@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjuna Cubes — Admin (Private)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+  :root{
+    --red:#ee3a2e; --orange:#f3972b; --yellow:#f6d217; --green:#2fb24c; --blue:#1f66d0;
+    --bg:#0b0b12; --panel:#15151f; --text:#eef0f5; --muted:#9aa0b4;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);}
+  header{padding:20px 26px;border-bottom:1px solid #2a2a38;display:flex;align-items:center;justify-content:space-between;}
+  header h1{font-size:1.3rem;margin:0;}
+  header .tag{font-size:.75rem;background:rgba(238,58,46,.15);color:var(--red);border:1px solid var(--red);
+    padding:4px 10px;border-radius:999px;}
+  main{max-width:900px;margin:0 auto;padding:30px 20px 80px;}
+  .gate{max-width:380px;margin:120px auto;text-align:center;}
+  .gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #333345;background:var(--panel);color:var(--text);font-size:1rem;margin-bottom:12px;}
+  .gate button{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--red),var(--orange));color:white;font-weight:700;cursor:pointer;font-size:1rem;}
+  .gate p{color:var(--muted);font-size:.85rem;}
+  #app{display:none;}
+  .script-card{background:var(--panel);border:1px solid #24242f;border-radius:14px;padding:20px;margin-bottom:18px;}
+  .script-card h3{margin:0 0 6px;}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-bottom:12px;}
+  .meta-row span{background:#1d1d2b;border:1px solid #2f2f40;padding:3px 10px;border-radius:999px;}
+  .status-draft{color:var(--yellow);border-color:var(--yellow)!important;}
+  .status-ready{color:var(--green);border-color:var(--green)!important;}
+  .status-filmed{color:var(--blue);border-color:var(--blue)!important;}
+  textarea{width:100%;min-height:160px;background:#0f0f18;border:1px solid #2a2a38;border-radius:10px;color:var(--text);
+    padding:12px;font-family:ui-monospace,monospace;font-size:.88rem;resize:vertical;}
+  details summary{cursor:pointer;color:var(--yellow);font-size:.85rem;margin-top:8px;}
+  .toolbar{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+  .toolbar button{background:var(--panel);border:1px solid #2a2a38;color:var(--text);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:.85rem;}
+  .toolbar button:hover{border-color:var(--yellow);}
+  .add-form{background:var(--panel);border:1px dashed #333345;border-radius:14px;padding:18px;margin-bottom:24px;}
+  .add-form input, .add-form select{width:100%;padding:8px 10px;margin-bottom:8px;background:#0f0f18;border:1px solid #2a2a38;border-radius:8px;color:var(--text);}
+  .add-form label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:3px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .note{font-size:.8rem;color:var(--muted);margin-top:30px;border-top:1px solid #1e1e28;padding-top:16px;}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <h2>🔒 Arjuna Cubes — Admin</h2>
+  <p>Private page. Family + crew only.</p>
+  <input type="password" id="pw" placeholder="Enter password">
+  <button onclick="tryLogin()">Enter</button>
+</div>
+
+<div id="app">
+  <header>
+    <h1>🎬 Video Script Workspace</h1>
+    <span class="tag">PRIVATE — not indexed</span>
+  </header>
+  <main>
+    <div class="toolbar">
+      <button onclick="exportJson()">Export scripts (JSON)</button>
+      <button onclick="document.getElementById('addForm').scrollIntoView({behavior:'smooth'})">+ New Script</button>
+    </div>
+
+    <div id="scriptList"></div>
+
+    <div class="add-form" id="addForm">
+      <h3>Add New Video Script</h3>
+      <label>Title</label>
+      <input id="newTitle" placeholder="e.g. How to Solve a 3x3 for Complete Beginners">
+      <div class="row2">
+        <div>
+          <label>Cube Type</label>
+          <select id="newType">
+            <option>2x2</option><option>3x3</option><option>4x4</option><option>5x5</option>
+            <option>Pyraminx</option><option>Megaminx</option><option>Skewb</option><option>General / Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="newStatus">
+            <option value="draft">Draft</option>
+            <option value="ready">Ready to Film</option>
+            <option value="filmed">Filmed</option>
+          </select>
+        </div>
+      </div>
+      <label>Script / Outline</label>
+      <textarea id="newScript" placeholder="Hook, talking points, algorithm callouts, outro..."></textarea>
+      <br><br>
+      <button onclick="addScript()" style="background:linear-gradient(135deg,var(--green),var(--blue));border:none;color:white;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;">Save Script</button>
+    </div>
+
+    <p class="note">Scripts are stored in your browser's local storage on this device only — nothing is sent anywhere. Use "Export scripts" to back them up as JSON. This page is excluded from search engines via robots.txt + meta noindex, and isn't linked from the public site.</p>
+  </main>
+</div>
+
+<script>
+  const PASSWORD = "cube2026"; // change this with your dad if you want a different password
+
+  function tryLogin(){
+    const val = document.getElementById('pw').value;
+    if(val === PASSWORD){
+      document.getElementById('gate').style.display='none';
+      document.getElementById('app').style.display='block';
+      sessionStorage.setItem('arjuna_admin_ok','1');
+      render();
+    } else {
+      alert('Wrong password!');
+    }
+  }
+  if(sessionStorage.getItem('arjuna_admin_ok') === '1'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('app').style.display='block';
+  }
+
+  const SEED_SCRIPTS = [
+    {
+      id: 1, title: "How to Solve a 3x3 for Complete Beginners", type: "3x3", status: "draft",
+      script: "HOOK: \"Think the Rubik's Cube is impossible? I'll teach you in under 10 minutes.\"\n\n1. Quick intro to cube notation (F, B, U, D, L, R)\n2. Solve the white cross\n3. Solve white corners\n4. Solve middle layer edges\n5. Yellow cross (OLL step 1)\n6. Orient yellow corners\n7. Permute last layer\n8. Outro: \"Next video — I'll show you how to get faster with F2L!\""
+    },
+    {
+      id: 2, title: "4x4 Yau Method — Full Walkthrough", type: "4x4", status: "draft",
+      script: "HOOK: Show a scrambled 4x4, say \"This looks scarier than it is.\"\n\n1. What makes 4x4 different from 3x3 (centers + edge pairing)\n2. Step 1: two opposite centers\n3. Step 2: partial cross (leave 1 edge out) — explain WHY this saves moves\n4. Step 3: remaining 4 centers\n5. Step 4: finish edge pairing\n6. Step 5: solve like a 3x3\n7. Bonus: explain OLL/PLL parity quickly, tease a dedicated parity video\n8. Outro + CTA to subscribe"
+    },
+    {
+      id: 3, title: "Pyraminx L4E Tutorial", type: "Pyraminx", status: "draft",
+      script: "HOOK: \"Pyraminx looks like a toy but speedcubers solve it in under 2 seconds.\"\n\n1. Solve the 4 tips (free moves)\n2. Build the 'V' on one face\n3. Introduce L4E concept — why it's faster than layer-by-layer\n4. Walk through S-case and H-case algorithms with real cube footage\n5. Show a full solve at normal speed, then slow-mo breakdown\n6. Outro"
+    }
+  ];
+
+  function getScripts(){
+    const stored = localStorage.getItem('arjuna_scripts');
+    if(stored) return JSON.parse(stored);
+    localStorage.setItem('arjuna_scripts', JSON.stringify(SEED_SCRIPTS));
+    return SEED_SCRIPTS;
+  }
+  function saveScripts(s){ localStorage.setItem('arjuna_scripts', JSON.stringify(s)); }
+
+  function render(){
+    const scripts = getScripts();
+    const list = document.getElementById('scriptList');
+    list.innerHTML = scripts.map(s => `
+      <div class="script-card">
+        <h3>${s.title}</h3>
+        <div class="meta-row">
+          <span>${s.type}</span>
+          <span class="status-${s.status}">${s.status.toUpperCase()}</span>
+        </div>
+        <details>
+          <summary>View / Edit script</summary>
+          <textarea onchange="updateScript(${s.id}, this.value)">${s.script}</textarea>
+        </details>
+        <br>
+        <select onchange="updateStatus(${s.id}, this.value)" style="background:#0f0f18;color:#eef0f5;border:1px solid #2a2a38;border-radius:6px;padding:4px 8px;">
+          <option value="draft" ${s.status==='draft'?'selected':''}>Draft</option>
+          <option value="ready" ${s.status==='ready'?'selected':''}>Ready to Film</option>
+          <option value="filmed" ${s.status==='filmed'?'selected':''}>Filmed</option>
+        </select>
+        <button onclick="deleteScript(${s.id})" style="float:right;background:#2a1414;border:1px solid var(--red);color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;">Delete</button>
+      </div>
+    `).join('');
+  }
+
+  function updateScript(id, val){
+    const scripts = getScripts();
+    const s = scripts.find(x=>x.id===id);
+    if(s){ s.script = val; saveScripts(scripts); }
+  }
+  function updateStatus(id, val){
+    const scripts = getScripts();
+    const s = scripts.find(x=>x.id===id);
+    if(s){ s.status = val; saveScripts(scripts); render(); }
+  }
+  function deleteScript(id){
+    if(!confirm('Delete this script?')) return;
+    let scripts = getScripts();
+    scripts = scripts.filter(x=>x.id!==id);
+    saveScripts(scripts);
+    render();
+  }
+  function addScript(){
+    const title = document.getElementById('newTitle').value.trim();
+    if(!title){ alert('Add a title first!'); return; }
+    const scripts = getScripts();
+    scripts.push({
+      id: Date.now(),
+      title,
+      type: document.getElementById('newType').value,
+      status: document.getElementById('newStatus').value,
+      script: document.getElementById('newScript').value
+    });
+    saveScripts(scripts);
+    document.getElementById('newTitle').value='';
+    document.getElementById('newScript').value='';
+    render();
+  }
+  function exportJson(){
+    const blob = new Blob([JSON.stringify(getScripts(), null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'arjuna-cubes-scripts.json';
+    a.click();
+  }
+</script>
+
+</body>
+</html>
