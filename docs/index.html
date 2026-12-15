@@ -126,6 +126,7 @@
     <a href="#about">About</a>
     <a href="#tutorials">Tutorials</a>
     <a href="#yau">4x4 Yau</a>
+    <a href="#l4e">Pyraminx L4E</a>
     <a href="#cubes">Cube Types</a>
     <a href="#roadmap">What's Coming</a>
     <a href="#youtube">YouTube</a>
@@ -232,6 +233,24 @@
   <p class="lead" style="margin-top:18px;">📺 Great reference video: J Perm's <a href="https://jperm.net/4x4" target="_blank" style="color:var(--yellow);">How To Solve the 4x4 Rubik's Cube (Yau Method)</a> — full algorithms and example solves coming to this page soon.</p>
 </section>
 
+<section id="l4e" class="reveal">
+  <h2>Pyraminx <span class="accent">L4E Method</span></h2>
+  <p class="lead">L4E ("Last 4 Edges") is the advanced way to solve the Pyraminx — much faster than the beginner Layer-by-Layer method, because you only build a "V" shape instead of a whole layer before finishing.</p>
+  <ol>
+    <li><strong>Step 0 — Solve the Tips.</strong> Twist each of the 4 tiny tip pieces to match the center color on that face. These are free moves and don't affect anything else — always do these first.</li>
+    <li><strong>Step 1 — Make a "V" on the Bottom.</strong> Pick a color (say, Yellow) and solve 2 of the 4 edge pieces around that face so they form a "V" shape with the center — this is just a bit more than a corner, done intuitively.</li>
+    <li><strong>Step 2 — Solve the Last 4 Edges (L4E).</strong> With the V held at the bottom, there are a small number of known algorithm cases to solve the remaining 4 edges all at once. Two of the most common short algorithms (from the standard L4E set):
+      <ul>
+        <li><code>L4E Setup: U' R' U L' U L U' R</code></li>
+        <li><code>S-case: R' L R L'</code></li>
+        <li><code>H-case: L R' L' R</code></li>
+      </ul>
+    </li>
+    <li><strong>Step 3 — Recognize the Case, Apply the Algorithm.</strong> There are more L4E cases than just S and H — this is the main thing to memorize once you've got Steps 0–1 down cold. We'll add the full case set with pictures here soon.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">📚 Full L4E algorithm reference: <a href="https://cubing.mikeg.me.uk/cubing-algs/html/l4e.html" target="_blank" style="color:var(--yellow);">cubing.mikeg.me.uk L4E page</a>.</p>
+</section>
+
 <section id="cubes" class="reveal">
   <h2>Cube <span class="accent">Types</span></h2>
   <p class="lead">Every puzzle has its own tricks. We'll cover all of these.</p>
@@ -240,7 +259,7 @@
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div></div>3x3</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--green)"></div><div style="background:var(--red)"></div><div style="background:var(--white)"></div><div style="background:var(--orange)"></div></div>4x4</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--green)"></div></div>5x5</div>
-    <div class="cube-type"><div class="mini"><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div></div>Pyraminx</div>
+    <a href="#l4e" style="text-decoration:none;color:inherit;"><div class="cube-type"><div class="mini"><div style="background:var(--orange)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--white)"></div></div>Pyraminx</div></a>
     <div class="cube-type"><div class="mini"><div style="background:var(--white)"></div><div style="background:var(--orange)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div></div>Megaminx</div>
     <div class="cube-type"><div class="mini"><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div><div style="background:var(--orange)"></div></div>Skewb</div>
   </div>
