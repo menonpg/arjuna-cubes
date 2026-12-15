@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /first-video.html
 
 Sitemap: https://arjunacubes.com/sitemap.xml
