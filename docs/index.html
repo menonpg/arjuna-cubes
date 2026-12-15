@@ -125,6 +125,7 @@
   <div class="links">
     <a href="#about">About</a>
     <a href="#tutorials">Tutorials</a>
+    <a href="#yau">4x4 Yau</a>
     <a href="#cubes">Cube Types</a>
     <a href="#roadmap">What's Coming</a>
     <a href="#youtube">YouTube</a>
@@ -213,8 +214,22 @@
     <div class="card"><div class="swatch" style="background:var(--green)"></div><h3>OLL Algorithms</h3><p>Orient the Last Layer — 57 cases, learn them a few at a time.</p></div>
     <div class="card"><div class="swatch" style="background:var(--blue)"></div><h3>PLL Algorithms</h3><p>Permute the Last Layer — 21 cases to finish the solve.</p></div>
     <div class="card"><div class="swatch" style="background:var(--orange)"></div><h3>2x2 Ortega Method</h3><p>Fast, simple, great for beginners on the smallest cube.</p></div>
-    <div class="card"><div class="swatch" style="background:var(--red)"></div><h3>4x4 Reduction Method</h3><p>Solving centers and edges, then finishing like a 3x3 — plus parity fixes.</p></div>
+    <div class="card"><div class="swatch" style="background:var(--red)"></div><h3>4x4 Yau Method</h3><p>The fastest known way to solve a 4x4 — solve 2 centers, partial cross, then finish centers before edge pairing. <a href="#yau" style="color:var(--yellow);">Jump to full guide ↓</a></p></div>
   </div>
+</section>
+
+<section id="yau" class="reveal">
+  <h2>4x4 <span class="accent">Yau Method</span></h2>
+  <p class="lead">The Yau Method is the most popular way to solve the 4x4 — it's what's used to set world records. The trick is doing some of the cross <em>early</em>, while you're still solving centers, so you save moves later.</p>
+  <ol>
+    <li><strong>Step 1 — Solve 2 Opposite Centers (e.g. White &amp; Yellow).</strong> Build a center out of 4 matching pieces (first a "bar" of 2, then join two bars), then build the opposite color center and place it on the other side. Keep white and yellow on opposite faces.</li>
+    <li><strong>Step 2 — Solve a Partial Cross (3 of 4 edges).</strong> With white on the left and yellow on the right, find 3 white/colored edge pairs and solve them into a cross on the white face — but leave the 4th one out on purpose. This is the move that makes Yau faster than the basic Reduction method.</li>
+    <li><strong>Step 3 — Solve the Remaining 4 Centers.</strong> Build the last four centers using only Rw, 3Rw (or 2L), and U moves so you don't disturb the partial cross you just built.</li>
+    <li><strong>Step 4 — Finish the Last Cross Edge + Pair Remaining Edges.</strong> Pair up the rest of the edge pieces (just like Reduction), using the gap left by the missing 4th cross edge as extra room to maneuver — this is the main time-saver vs. solving all 4 cross edges early.</li>
+    <li><strong>Step 5 — Solve It Like a 3x3.</strong> Once every center is solid and every edge is paired, the 4x4 behaves exactly like a 3x3 — finish with your normal cross/F2L/OLL/PLL method.</li>
+    <li><strong>Watch for Parity!</strong> 4x4 has two parity cases that don't exist on 3x3: <strong>OLL parity</strong> (one edge flipped wrong during the last layer) and <strong>PLL parity</strong> (two pieces need swapping that normally can't happen alone). Both have known fix algorithms — we'll add the exact algs here soon.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px;">📺 Great reference video: J Perm's <a href="https://jperm.net/4x4" target="_blank" style="color:var(--yellow);">How To Solve the 4x4 Rubik's Cube (Yau Method)</a> — full algorithms and example solves coming to this page soon.</p>
 </section>
 
 <section id="cubes" class="reveal">
